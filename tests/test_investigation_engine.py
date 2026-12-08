@@ -123,11 +123,15 @@ def test_complete_response_structure():
         "trace_analysis",
         "service_graph",
         "failure_propagation",
-        "root_cause_ranking"
+        "root_cause_ranking",
+        "anomaly_detection",
     }
 
     assert set(result.keys()) == expected_keys
 
+    assert isinstance(result["anomaly_detection"], dict)
+
+    assert "combined_status" in result["summary"]
 
 def test_mixed_dataset():
 

@@ -134,6 +134,7 @@ def test_invalid_noise_count(noise_count):
 
 
 def test_response_structure():
+
     response = client.get("/investigate/database_failure")
 
     assert response.status_code == 200
@@ -143,7 +144,7 @@ def test_response_structure():
     assert set(data.keys()) == {
         "scenario",
         "background_logs",
-        "investigation"
+        "investigation",
     }
 
     expected_keys = {
@@ -155,11 +156,20 @@ def test_response_structure():
         "trace_analysis",
         "service_graph",
         "failure_propagation",
-        "root_cause_ranking"
+        "root_cause_ranking",
+        "anomaly_detection",
     }
 
-    assert set(data["investigation"].keys()) == expected_keys
+    investigation = data["investigation"]
 
+    assert set(investigation.keys()) == expected_keys
+
+    assert isinstance(
+        investigation["anomaly_detection"],
+        dict,
+    )
+
+    assert "combined_status" in investigation["summary"]
 
 def test_unique_investigation_ids():
     first = client.get("/investigate/database_failure")

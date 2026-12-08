@@ -19,3 +19,10 @@ __pycache__/
 # Editor settings
 .vscode/
 .idea/
+# Generated ML datasets
+datasets/*
+!datasets/.gitkeep
+
+# Generated ML model artifacts
+models/*
+!models/.gitkeep

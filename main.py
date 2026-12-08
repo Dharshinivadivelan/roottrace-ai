@@ -1,15 +1,33 @@
-from fastapi import FastAPI, HTTPException, Query, UploadFile, File
+from typing import Any
 
+from fastapi import (
+    FastAPI,
+    HTTPException,
+    Query,
+    UploadFile,
+    File,
+)
+
+from pydantic import BaseModel, ConfigDict, Field
+
+# Simulator modules
 from simulator.scenario_registry import (
     SCENARIO_REGISTRY,
-    execute_scenario
+    execute_scenario,
 )
+
 from simulator.dataset_generator import generate_mixed_dataset
+
+# Investigation modules
 from investigation.trace_analyzer import analyze_traces
 from investigation.investigation_engine import investigate_incident
-from typing import Any
-from pydantic import BaseModel, ConfigDict, Field
-from ingestion.ingestion_engine import MAX_BATCH_SIZE
+
+# Ingestion modules
+from ingestion.ingestion_engine import (
+    MAX_BATCH_SIZE,
+    ingest_logs,
+)
+
 from ingestion.external_investigator import investigate_external_logs
 
 from ingestion.file_parser import (
@@ -19,6 +37,16 @@ from ingestion.file_parser import (
     validate_file_extension,
 )
 
+# Machine learning modules
+from ml.model_manager import (
+    get_model_information,
+    ModelUnavailableError,
+)
+
+from ml.anomaly_analyzer import analyze_log_anomalies
+
+
+# Request schemas
 
 class ExternalInvestigationRequest(BaseModel):
 
@@ -26,10 +54,26 @@ class ExternalInvestigationRequest(BaseModel):
 
     logs: list[Any] = Field(
         max_length=MAX_BATCH_SIZE,
-        description="External structured logs to investigate"
+        description="External structured logs to investigate",
     )
+
+
+class AnomalyDetectionRequest(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    logs: list[Any] = Field(
+        max_length=MAX_BATCH_SIZE,
+        description="Application logs for ML anomaly detection",
+    )
+
+
+# Initialize FastAPI application
+
 app = FastAPI(title="RootTrace AI")
 
+
+# Home endpoint
 
 @app.get("/")
 def home():
@@ -37,9 +81,11 @@ def home():
     return {
         "project": "RootTrace AI",
         "status": "running",
-        "version": "0.1.0"
+        "version": "0.1.0",
     }
 
+
+# Incident simulation
 
 @app.get("/simulate/{scenario_name}")
 def simulate_incident(scenario_name: str):
@@ -48,7 +94,7 @@ def simulate_incident(scenario_name: str):
 
         raise HTTPException(
             status_code=404,
-            detail=f"Invalid scenario: {scenario_name}"
+            detail=f"Invalid scenario: {scenario_name}",
         )
 
     logs = execute_scenario(scenario_name)
@@ -56,35 +102,39 @@ def simulate_incident(scenario_name: str):
     return {
         "incident_type": scenario_name,
         "total_logs": len(logs),
-        "logs": logs
+        "logs": logs,
     }
 
+
+# Available scenarios
 
 @app.get("/scenarios")
 def list_scenarios():
 
     return {
         "total_scenarios": len(SCENARIO_REGISTRY),
-        "scenarios": list(SCENARIO_REGISTRY.keys())
+        "scenarios": list(SCENARIO_REGISTRY.keys()),
     }
 
+
+# Mixed dataset generation
 
 @app.get("/dataset/{scenario_name}")
 def get_mixed_dataset(
     scenario_name: str,
-    noise_count: int = Query(default=20, ge=0, le=1000)
+    noise_count: int = Query(default=20, ge=0, le=1000),
 ):
 
     if scenario_name not in SCENARIO_REGISTRY:
 
         raise HTTPException(
             status_code=404,
-            detail=f"Invalid scenario: {scenario_name}"
+            detail=f"Invalid scenario: {scenario_name}",
         )
 
     logs = generate_mixed_dataset(
         scenario_name=scenario_name,
-        noise_count=noise_count
+        noise_count=noise_count,
     )
 
     return {
@@ -92,52 +142,56 @@ def get_mixed_dataset(
         "total_logs": len(logs),
         "incident_logs": len(logs) - noise_count,
         "background_logs": noise_count,
-        "logs": logs
+        "logs": logs,
     }
 
+
+# Trace analysis
 
 @app.get("/analyze/{scenario_name}")
 def analyze_incident(
     scenario_name: str,
-    noise_count: int = Query(default=20, ge=0, le=1000)
+    noise_count: int = Query(default=20, ge=0, le=1000),
 ):
 
     if scenario_name not in SCENARIO_REGISTRY:
 
         raise HTTPException(
             status_code=404,
-            detail=f"Invalid scenario: {scenario_name}"
+            detail=f"Invalid scenario: {scenario_name}",
         )
 
     logs = generate_mixed_dataset(
         scenario_name=scenario_name,
-        noise_count=noise_count
+        noise_count=noise_count,
     )
 
     analysis = analyze_traces(logs)
 
     return {
         "scenario": scenario_name,
-        "analysis": analysis
+        "analysis": analysis,
     }
 
+
+# Unified incident investigation
 
 @app.get("/investigate/{scenario_name}")
 def run_investigation(
     scenario_name: str,
-    noise_count: int = Query(default=20, ge=0, le=1000)
+    noise_count: int = Query(default=20, ge=0, le=1000),
 ):
 
     if scenario_name not in SCENARIO_REGISTRY:
 
         raise HTTPException(
             status_code=404,
-            detail=f"Invalid scenario: {scenario_name}"
+            detail=f"Invalid scenario: {scenario_name}",
         )
 
     logs = generate_mixed_dataset(
         scenario_name=scenario_name,
-        noise_count=noise_count
+        noise_count=noise_count,
     )
 
     investigation = investigate_incident(logs)
@@ -145,21 +199,27 @@ def run_investigation(
     return {
         "scenario": scenario_name,
         "background_logs": noise_count,
-        "investigation": investigation
+        "investigation": investigation,
     }
+
+
+# External log investigation
 
 @app.post(
     "/investigate/logs",
     tags=["External Investigation"],
-    summary="Investigate external application logs"
+    summary="Investigate external application logs",
 )
 def investigate_uploaded_logs(
-    request: ExternalInvestigationRequest
+    request: ExternalInvestigationRequest,
 ):
 
     result = investigate_external_logs(request.logs)
 
-    return result    
+    return result
+
+
+# File upload investigation
 
 @app.post(
     "/investigate/file",
@@ -167,9 +227,11 @@ def investigate_uploaded_logs(
     summary="Upload and investigate a JSON log file",
 )
 def investigate_uploaded_file(
-    file: UploadFile = File(...)
+    file: UploadFile = File(...),
 ):
+
     try:
+
         filename = file.filename or ""
 
         validate_file_extension(filename)
@@ -195,6 +257,7 @@ def investigate_uploaded_file(
         return result
 
     except FileValidationError as error:
+
         status_codes = {
             "UNSUPPORTED_FILE_FORMAT": 415,
             "FILE_TOO_LARGE": 413,
@@ -218,4 +281,53 @@ def investigate_uploaded_file(
         ) from error
 
     finally:
-        file.file.close()    
+
+        file.file.close()
+
+
+# Machine learning model information
+
+@app.get(
+    "/ml/model",
+    tags=["Machine Learning"],
+    summary="Get trained anomaly detection model information",
+)
+def get_ml_model():
+
+    try:
+
+        return get_model_information()
+
+    except ModelUnavailableError as error:
+
+        raise HTTPException(
+            status_code=503,
+            detail=str(error),
+        ) from error
+
+
+# Standalone ML anomaly detection
+
+@app.post(
+    "/ml/analyze",
+    tags=["Machine Learning"],
+    summary="Detect anomalies in application logs",
+)
+def analyze_external_anomalies(
+    request: AnomalyDetectionRequest,
+):
+
+    ingestion_result = ingest_logs(request.logs)
+
+    valid_logs = ingestion_result["valid_logs"]
+
+    anomaly_result = analyze_log_anomalies(
+        valid_logs
+    )
+
+    return {
+        "source": "external_logs",
+        "ingestion_summary": ingestion_result["summary"],
+        "rejected_logs": ingestion_result["rejected_logs"],
+        "anomaly_detection": anomaly_result,
+    }

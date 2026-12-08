@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException, Query
 from simulator.dataset_generator import generate_mixed_dataset
+from investigation.trace_analyzer import analyze_traces
 from simulator.scenario_registry import (
     SCENARIO_REGISTRY,
     execute_scenario
@@ -64,4 +65,28 @@ def get_mixed_dataset(
         "incident_logs": len(logs) - noise_count,
         "background_logs": noise_count,
         "logs": logs
+    }
+
+@app.get("/analyze/{scenario_name}")
+def analyze_incident(
+    scenario_name: str,
+    noise_count: int = Query(default=20, ge=0, le=1000)
+):
+
+    if scenario_name not in SCENARIO_REGISTRY:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Invalid scenario: {scenario_name}"
+        )
+
+    logs = generate_mixed_dataset(
+        scenario_name=scenario_name,
+        noise_count=noise_count
+    )
+
+    analysis = analyze_traces(logs)
+
+    return {
+        "scenario": scenario_name,
+        "analysis": analysis
     }

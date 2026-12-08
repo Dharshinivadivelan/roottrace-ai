@@ -1,0 +1,37 @@
+[
+    {
+        "timestamp": "2026-12-08T10:00:00Z",
+        "trace_id": "storage-001",
+        "service": "api-gateway",
+        "level": "INFO",
+        "message": "File upload request received"
+    },
+    {
+        "timestamp": "2026-12-08T10:00:01Z",
+        "trace_id": "storage-001",
+        "service": "upload-service",
+        "level": "INFO",
+        "message": "Uploading file to cloud storage"
+    },
+    {
+        "timestamp": "2026-12-08T10:00:02Z",
+        "trace_id": "storage-001",
+        "service": "storage-service",
+        "level": "ERROR",
+        "message": "Storage connection failed"
+    },
+    {
+        "timestamp": "2026-12-08T10:00:03Z",
+        "trace_id": "storage-001",
+        "service": "upload-service",
+        "level": "ERROR",
+        "message": "Upload failed because storage-service is unavailable"
+    },
+    {
+        "timestamp": "2026-12-08T10:00:04Z",
+        "trace_id": "storage-001",
+        "service": "api-gateway",
+        "level": "ERROR",
+        "message": "HTTP 503 Service Unavailable"
+    }
+]

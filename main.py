@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, UploadFile, File
 
 from simulator.scenario_registry import (
     SCENARIO_REGISTRY,
@@ -11,6 +11,13 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 from ingestion.ingestion_engine import MAX_BATCH_SIZE
 from ingestion.external_investigator import investigate_external_logs
+
+from ingestion.file_parser import (
+    parse_log_file,
+    FileValidationError,
+    MAX_FILE_SIZE,
+    validate_file_extension,
+)
 
 
 class ExternalInvestigationRequest(BaseModel):
@@ -153,3 +160,62 @@ def investigate_uploaded_logs(
     result = investigate_external_logs(request.logs)
 
     return result    
+
+@app.post(
+    "/investigate/file",
+    tags=["External Investigation"],
+    summary="Upload and investigate a JSON log file",
+)
+def investigate_uploaded_file(
+    file: UploadFile = File(...)
+):
+    try:
+        filename = file.filename or ""
+
+        validate_file_extension(filename)
+
+        content = file.file.read(MAX_FILE_SIZE + 1)
+
+        logs = parse_log_file(
+            filename=filename,
+            content=content,
+        )
+
+        result = investigate_external_logs(logs)
+
+        result["source"] = "uploaded_file"
+
+        result["file"] = {
+            "filename": filename,
+            "size_bytes": len(content),
+            "total_logs": len(logs),
+            "format": "json",
+        }
+
+        return result
+
+    except FileValidationError as error:
+        status_codes = {
+            "UNSUPPORTED_FILE_FORMAT": 415,
+            "FILE_TOO_LARGE": 413,
+            "EMPTY_FILE": 400,
+            "INVALID_ENCODING": 400,
+            "INVALID_JSON": 400,
+            "MISSING_LOGS_FIELD": 422,
+            "INVALID_JSON_STRUCTURE": 422,
+            "INVALID_LOGS_TYPE": 422,
+            "BATCH_LIMIT_EXCEEDED": 422,
+        }
+
+        raise HTTPException(
+            status_code=status_codes.get(
+                error.error_code, 400
+            ),
+            detail={
+                "error_code": error.error_code,
+                "message": str(error),
+            },
+        ) from error
+
+    finally:
+        file.file.close()    

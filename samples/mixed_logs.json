@@ -1,0 +1,19 @@
+[
+    {
+        "timestamp": "2026-12-08T13:00:00Z",
+        "trace_id": "mixed-001",
+        "service": "database-service",
+        "level": "ERROR",
+        "message": "Database connection failed"
+    },
+    {},
+    "invalid log",
+    null,
+    {
+        "timestamp": "2026-12-08T13:00:01Z",
+        "trace_id": "mixed-001",
+        "service": "api-gateway",
+        "level": "ERROR",
+        "message": "HTTP 503 Service Unavailable"
+    }
+]

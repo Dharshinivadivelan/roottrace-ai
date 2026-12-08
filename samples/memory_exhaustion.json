@@ -1,0 +1,39 @@
+{
+    "logs": [
+        {
+            "time": "2026-12-08T11:00:00Z",
+            "traceId": "memory-001",
+            "service_name": "api-gateway",
+            "severity": "info",
+            "msg": "Report generation request received"
+        },
+        {
+            "time": "2026-12-08T11:00:01Z",
+            "traceId": "memory-001",
+            "service_name": "report-service",
+            "severity": "info",
+            "msg": "Generating customer report"
+        },
+        {
+            "time": "2026-12-08T11:00:02Z",
+            "traceId": "memory-001",
+            "service_name": "analytics-service",
+            "severity": "critical",
+            "msg": "Out of memory"
+        },
+        {
+            "time": "2026-12-08T11:00:03Z",
+            "traceId": "memory-001",
+            "service_name": "report-service",
+            "severity": "err",
+            "msg": "Report generation failed because analytics-service is unavailable"
+        },
+        {
+            "time": "2026-12-08T11:00:04Z",
+            "traceId": "memory-001",
+            "service_name": "api-gateway",
+            "severity": "error",
+            "msg": "HTTP 503 Service Unavailable"
+        }
+    ]
+}

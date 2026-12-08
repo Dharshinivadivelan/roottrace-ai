@@ -1,0 +1,30 @@
+[
+    {
+        "timestamp": "2026-12-08T12:00:00Z",
+        "trace_id": "healthy-001",
+        "service": "api-gateway",
+        "level": "INFO",
+        "message": "Customer request received"
+    },
+    {
+        "timestamp": "2026-12-08T12:00:01Z",
+        "trace_id": "healthy-001",
+        "service": "customer-service",
+        "level": "INFO",
+        "message": "Customer details retrieved successfully"
+    },
+    {
+        "timestamp": "2026-12-08T12:00:02Z",
+        "trace_id": "healthy-001",
+        "service": "database-service",
+        "level": "INFO",
+        "message": "Database query completed successfully"
+    },
+    {
+        "timestamp": "2026-12-08T12:00:03Z",
+        "trace_id": "healthy-001",
+        "service": "api-gateway",
+        "level": "INFO",
+        "message": "HTTP 200 OK"
+    }
+]

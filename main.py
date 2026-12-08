@@ -1,5 +1,5 @@
 from typing import Any
-
+from agents.agent_api import router as agent_router
 from fastapi import (
     FastAPI,
     HTTPException,
@@ -72,7 +72,7 @@ class AnomalyDetectionRequest(BaseModel):
 
 app = FastAPI(title="RootTrace AI")
 
-
+app.include_router(agent_router)
 # Home endpoint
 
 @app.get("/")

@@ -26,3 +26,9 @@ datasets/*
 # Generated ML model artifacts
 models/*
 !models/.gitkeep
+
+# Test coverage artifacts
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml

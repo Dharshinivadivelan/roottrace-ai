@@ -1,0 +1,21 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Application logs
+*.log
+
+# Testing cache
+.pytest_cache/
+
+# Editor settings
+.vscode/
+.idea/

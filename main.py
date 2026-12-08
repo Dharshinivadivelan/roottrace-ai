@@ -7,8 +7,20 @@ from simulator.scenario_registry import (
 from simulator.dataset_generator import generate_mixed_dataset
 from investigation.trace_analyzer import analyze_traces
 from investigation.investigation_engine import investigate_incident
+from typing import Any
+from pydantic import BaseModel, ConfigDict, Field
+from ingestion.ingestion_engine import MAX_BATCH_SIZE
+from ingestion.external_investigator import investigate_external_logs
 
 
+class ExternalInvestigationRequest(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    logs: list[Any] = Field(
+        max_length=MAX_BATCH_SIZE,
+        description="External structured logs to investigate"
+    )
 app = FastAPI(title="RootTrace AI")
 
 
@@ -128,3 +140,16 @@ def run_investigation(
         "background_logs": noise_count,
         "investigation": investigation
     }
+
+@app.post(
+    "/investigate/logs",
+    tags=["External Investigation"],
+    summary="Investigate external application logs"
+)
+def investigate_uploaded_logs(
+    request: ExternalInvestigationRequest
+):
+
+    result = investigate_external_logs(request.logs)
+
+    return result    

@@ -1,6 +1,8 @@
-from fastapi import FastAPI
-from simulator.incident_simulator import simulate_database_failure
-
+from fastapi import FastAPI, HTTPException
+from simulator.scenario_registry import (
+    SCENARIO_REGISTRY,
+    execute_scenario
+)
 
 app = FastAPI(title="RootTrace AI")
 
@@ -14,12 +16,26 @@ def home():
     }
 
 
-@app.get("/simulate/database-failure")
-def database_failure():
-    logs = simulate_database_failure()
+@app.get("/simulate/{scenario_name}")
+def simulate_incident(scenario_name: str):
+
+    if scenario_name not in SCENARIO_REGISTRY:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Invalid scenario: {scenario_name}"
+        )
+
+    logs = execute_scenario(scenario_name)
 
     return {
-        "incident_type": "database_failure",
+        "incident_type": scenario_name,
         "total_logs": len(logs),
         "logs": logs
     }
+
+@app.get("/scenarios")
+def list_scenarios():
+    return {
+        "total_scenarios": len(SCENARIO_REGISTRY),
+        "scenarios": list(SCENARIO_REGISTRY.keys())
+}

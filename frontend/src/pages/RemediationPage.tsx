@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 
 import {
@@ -474,7 +474,10 @@ function RecommendationCollection({
                   priority={item.priority}
                 />
 
-                <ArrowRight className="h-4 w-4 text-slate-500" />
+                <span className="inline-flex items-center gap-1 text-xs text-indigo-400">
+                  Inspect
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </div>
 
               <h3 className="mt-4 break-words text-sm font-semibold leading-relaxed text-slate-200">
@@ -1007,6 +1010,7 @@ function RemediationDashboard({
     useState<string | null>(null)
 
   const [page, setPage] = useState(1)
+  const inspectorRef = useRef<HTMLDivElement>(null)
 
   const analysis = useMemo(
     () => extractRemediationAnalysis(investigation),
@@ -1060,6 +1064,18 @@ function RemediationDashboard({
     setFilters(nextFilters)
     setPage(1)
     setSelectedId(null)
+  }
+
+  function inspectRecommendation(id: string) {
+    setSelectedId(id)
+    requestAnimationFrame(() => {
+      inspectorRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      })
+    })
   }
 
   function updatePage(nextPage: number) {
@@ -1271,16 +1287,7 @@ function RemediationDashboard({
 
                 setPage(1)
 
-                setSelectedId(
-                  highestPriority.recommendationId,
-                )
-
-                document
-                  .getElementById("recommendation-workspace")
-                  ?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  })
+                inspectRecommendation(highestPriority.recommendationId)
               }}
               className="mt-5 inline-flex items-center gap-2 rounded-lg border border-indigo-500/20 bg-indigo-500/10 px-4 py-2 text-xs text-indigo-400 hover:bg-indigo-500/20"
             >
@@ -1354,22 +1361,24 @@ function RemediationDashboard({
                   selectedRecommendation?.recommendationId ??
                   null
                 }
-                onSelect={setSelectedId}
+                onSelect={inspectRecommendation}
                 page={page}
                 onPageChange={updatePage}
               />
             </SectionCard>
 
-            <SectionCard
-              title="Recommendation Inspector"
-              description="Inspect action details, evidence and approval requirements."
-              icon={Search}
-            >
-              <RecommendationInspector
-                recommendation={selectedRecommendation}
-                analysis={analysis}
-              />
-            </SectionCard>
+            <div ref={inspectorRef} className="min-w-0 scroll-mt-6">
+              <SectionCard
+                title="Recommendation Inspector"
+                description="Inspect action details, evidence and approval requirements."
+                icon={Search}
+              >
+                <RecommendationInspector
+                  recommendation={selectedRecommendation}
+                  analysis={analysis}
+                />
+              </SectionCard>
+            </div>
           </div>
 
           <SectionCard

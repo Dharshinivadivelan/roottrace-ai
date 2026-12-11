@@ -1,61 +1,52 @@
 # RootTrace AI
 
-### AI-Powered Root Cause Analysis and Intelligent Incident Investigation Platform
+### Intelligent Incident Investigation and Root Cause Analysis Platform
 
-RootTrace AI is an intelligent software incident investigation
-platform designed to analyze distributed application logs,
-identify abnormal system behavior, rank potential root causes,
-and generate evidence-grounded investigation reports.
+RootTrace AI is an AI-powered incident investigation platform designed to analyze distributed application logs, correlate request traces, detect anomalous behavior, identify potential root causes, and generate evidence-driven remediation recommendations.
 
-The platform combines deterministic analysis, machine learning,
-and a multi-agent investigation architecture to assist developers,
-DevOps engineers, and system reliability engineers in understanding
-complex software failures.
+The platform combines deterministic analysis, machine learning, graph-based reasoning, and a specialized multi-agent investigation system within an interactive observability dashboard.
 
 ---
 
-## Project Overview
+## Project Highlights
 
-Modern distributed applications consist of multiple interconnected
-services. A failure in one service can propagate across several
-dependent services, making the original source of failure difficult
-to identify.
-
-Traditional log monitoring systems primarily provide alerts and
-individual error messages. RootTrace AI goes beyond alert generation
-by correlating logs, reconstructing request execution paths,
-analyzing failure propagation, detecting anomalies, and investigating
-potential root causes.
-
-The system distinguishes observed evidence from possible explanations
-and identifies additional information required for investigation.
+| Metric | Result |
+|---|---:|
+| Backend Automated Tests Passed | 1,203 |
+| Frontend Automated Tests Passed | 312 |
+| Total Automated Tests Passed | 1,515 |
+| Specialized Investigation Agents | 6 |
+| Machine Learning Experiments | 14 |
+| Trace-Level ML Features | 12 |
+| Simulated Incident Scenarios | 5 |
+| Investigation Report Sections | 12 |
+| Main JavaScript Bundle Reduction | 62.85% |
 
 ---
 
-## Key Features
+## Problem Statement
 
-| Feature | Description |
-|---|---|
-| Incident Simulation | Generates realistic synthetic microservice incidents |
-| Trace Correlation | Groups related logs using distributed trace identifiers |
-| Dependency Graph | Reconstructs observed service interactions |
-| Failure Propagation | Identifies potential cascading failure paths |
-| Hybrid Root Cause Analysis | Ranks suspected services using multiple evidence signals |
-| External Log Ingestion | Accepts and normalizes external application logs |
-| File Upload | Supports JSON-based log file investigation |
-| ML Anomaly Detection | Detects abnormal trace behavior |
-| Silent Anomaly Detection | Identifies abnormal behavior even without explicit error logs |
-| Multi-Agent Investigation | Coordinates specialized investigation agents |
-| Evidence Registry | Maintains identifiable and deduplicated evidence |
-| Hypothesis Generation | Generates possible incident explanations |
-| Hypothesis Verification | Evaluates explanations against available evidence |
-| Contradiction Detection | Identifies conflicting evidence |
-| Iterative Investigation | Refines investigations within controlled limits |
-| Remediation Recommendations | Suggests advisory corrective and investigative actions |
-| Report Generation | Produces structured and readable incident reports |
-| Failure Recovery | Handles transient agent failures using controlled retries |
-| Execution History | Records agent execution and recovery information |
-| Reliability Evaluation | Evaluates structural evidence and recommendation integrity |
+Modern distributed applications generate large volumes of logs across interconnected services.
+
+When an incident occurs, identifying the original source of failure becomes challenging because errors may propagate across multiple services.
+
+Traditional log monitoring systems provide visibility into individual errors but often require engineers to manually correlate events, investigate dependencies, and evaluate alternative explanations.
+
+RootTrace AI addresses this challenge by integrating multiple analytical techniques into a unified incident investigation workflow.
+
+---
+
+## Objectives
+
+- Automatically normalize and analyze application logs.
+- Correlate distributed events using trace identifiers.
+- Reconstruct observed service interactions.
+- Identify potential failure origins.
+- Detect anomalous request behavior.
+- Generate and verify incident hypotheses.
+- Identify contradictory and insufficient evidence.
+- Recommend prioritized investigation and remediation actions.
+- Generate structured and exportable incident reports.
 
 ---
 
@@ -63,329 +54,418 @@ and identifies additional information required for investigation.
 
 ```mermaid
 flowchart TD
-    A[Incident Simulator] --> D[Investigation Engine]
-    B[External Application Logs] --> C[Log Ingestion]
-    F[JSON File Upload] --> C
-    C --> D
+    A[Simulated Incidents] --> D[Log Ingestion]
+    B[External JSON Logs] --> D
+    C[JSON File Upload] --> D
 
-    D --> E[Trace Correlation]
-    E --> G[Service Dependency Graph]
-    G --> H[Failure Propagation Analysis]
-    H --> I[Hybrid Root Cause Ranking]
+    D --> E[Log Validation and Normalization]
+    E --> F[Trace Correlation]
 
-    D --> J[ML Anomaly Detection]
+    F --> G[Service Dependency Graph]
+    F --> H[Machine Learning Anomaly Detection]
+    G --> I[Failure Propagation Analysis]
+    I --> J[Hybrid Root Cause Ranking]
 
-    I --> K[Integrated Investigation Engine]
+    H --> K[Integrated Investigation Engine]
     J --> K
+    F --> K
 
-    K --> L[Evidence Collection Agent]
-    L --> M[Hypothesis Generation Agent]
-    M --> N[Hypothesis Verification Agent]
-    N --> O[Contradiction Detection Agent]
+    K --> L[Multi-Agent Investigation System]
 
-    O --> P{Continue Investigation?}
-    P -->|Yes| L
-    P -->|No| Q[Remediation Agent]
+    L --> M[Evidence Agent]
+    M --> N[Hypothesis Agent]
+    N --> O[Verification Agent]
+    O --> P[Contradiction Agent]
 
-    Q --> R[Report Generation Agent]
-    R --> S[Investigation Report]
+    P --> Q{Continue Investigation?}
+    Q -->|Additional Iteration| M
+    Q -->|Finalize| R[Remediation Agent]
 
-    T[Optional LLM Provider] -.-> M
-    U[Failure Recovery and Execution History] -.-> K
-    V[Reliability Evaluation] -.-> S
+    R --> S[Report Agent]
+    S --> T[FastAPI REST API]
+    T --> U[React Investigation Dashboard]
 ```
 
 ---
 
-## Multi-Agent Investigation System
+## Core Features
 
-RootTrace AI uses six specialized investigation agents coordinated
-by an integrated investigation engine.
+### 1. Intelligent Log Ingestion
 
-### 1. Evidence Collection Agent
+- Simulated incident generation.
+- External JSON log ingestion.
+- JSON file upload.
+- Alternative field-name normalization.
+- Timestamp validation and UTC normalization.
+- Severity normalization.
+- Invalid log rejection.
+- Partial ingestion support.
 
-Collects evidence from:
+### 2. Distributed Trace Analysis
 
-- Distributed trace analysis
-- Service dependency graphs
-- Failure propagation analysis
-- Root cause rankings
-- Machine learning anomaly predictions
+- Trace identifier correlation.
+- Chronological event reconstruction.
+- Request duration calculation.
+- Service participation analysis.
+- Healthy, warning, and failed trace classification.
+- Interactive trace timelines.
 
-Evidence is registered with unique identifiers and source information.
+### 3. Service Dependency Visualization
 
-### 2. Hypothesis Generation Agent
+- Directed service interaction graphs.
+- Service-level error and warning statistics.
+- Observed failure sequence visualization.
+- Interactive graph navigation.
+- Incoming and outgoing service relationships.
+- Potential root cause highlighting.
 
-Generates potential explanations for detected incidents.
+### 4. Hybrid Root Cause Analysis
 
-Supports:
+The ranking engine evaluates potential root cause candidates using multiple evidence signals.
 
-- Deterministic hypothesis generation
-- Optional LLM-assisted hypothesis generation
-- Evidence-linked explanations
-- Missing evidence identification
-- Deterministic fallback
+These include:
 
-### 3. Hypothesis Verification Agent
+- Earliest abnormal event.
+- First observed error.
+- Direct failure indicators.
+- Performance-related indicators.
+- Error frequency.
+- Warning frequency.
+- Cross-service references.
+- Downstream error relationships.
+- Generic downstream error penalties.
 
-Evaluates hypotheses using available evidence.
+The resulting scores represent evidence-based rankings rather than calibrated probabilities.
 
-Hypothesis states include:
+### 5. Machine Learning Anomaly Detection
 
-- PROPOSED
-- SUPPORTED
-- CONTRADICTED
-- INSUFFICIENT_EVIDENCE
+RootTrace AI uses trace-level behavioral features to detect abnormal request patterns.
 
-A supported hypothesis represents available supporting evidence,
-not necessarily a confirmed underlying root cause.
+The experimental framework evaluates:
 
-### 4. Contradiction Detection Agent
+- Isolation Forest.
+- Local Outlier Factor.
+- One-Class Support Vector Machine.
 
-Identifies conflicting evidence and inconsistent hypotheses.
+The selected model uses Local Outlier Factor in novelty detection mode with the full feature set.
 
-Prevents conflicting observations from being treated as
-unconditionally verified conclusions.
+Capabilities include:
 
-### 5. Remediation Agent
+- Trace-level anomaly classification.
+- Anomaly score generation.
+- Threshold comparison.
+- Error-free anomaly detection.
+- Feature-level analytical indicators.
+- Model performance evaluation.
 
-Generates prioritized recommendations based on investigation findings.
+### 6. Multi-Agent Investigation
 
-Recommendations may include:
+Six specialized agents collaborate to investigate incidents, evaluate hypotheses, identify evidence limitations, and generate recommendations.
 
-- Service health inspection
-- Dependency availability checks
-- Database connectivity investigation
-- Resource utilization analysis
-- Additional telemetry collection
+### 7. Evidence Explorer
 
-All remediation recommendations require human approval.
+- Evidence classification.
+- Evidence source inspection.
+- Trace and service references.
+- Analytical finding inspection.
+- Hypothesis-to-evidence relationships.
 
-The system does not automatically execute corrective actions.
+### 8. Hypothesis Verification
 
-### 6. Report Generation Agent
+- Alternative incident explanations.
+- Supporting evidence.
+- Opposing evidence.
+- Missing evidence identification.
+- Contradiction analysis.
+- Explicit unresolved hypothesis states.
 
-Produces structured incident investigation reports containing:
+### 9. Intelligent Remediation
 
-- Executive summary
-- Incident overview
-- Evidence analysis
-- Root cause candidates
-- Hypothesis analysis
-- Contradictions
-- Missing information
-- Recommended actions
-- Investigation limitations
-- Investigation statistics
+- Prioritized recommendations.
+- Evidence-linked investigation actions.
+- Hypothesis-linked recommendations.
+- Human review requirements.
+- Exportable remediation plans.
+
+The system does not automatically execute production commands or modify infrastructure.
+
+### 10. Investigation Reports
+
+- Executive summary.
+- Incident overview.
+- Evidence analysis.
+- Root cause candidates.
+- Hypothesis analysis.
+- Contradictions.
+- Missing information.
+- Recommended actions.
+- Investigation limitations.
+- Investigation statistics.
+- Execution statistics.
+- Recovery summary.
+
+Reports support structured inspection, readable text, JSON export, text export, and browser-based PDF printing.
 
 ---
 
-## Iterative Investigation
+## Multi-Agent Architecture
 
-The investigation engine supports bounded iterative analysis.
+| Agent | Responsibility |
+|---|---|
+| Evidence Agent | Collects and organizes analytical evidence |
+| Hypothesis Agent | Generates possible incident explanations |
+| Verification Agent | Evaluates hypotheses against available evidence |
+| Contradiction Agent | Identifies conflicting and insufficient evidence |
+| Remediation Agent | Generates prioritized advisory recommendations |
+| Report Agent | Consolidates investigation findings |
 
-Each iteration performs:
+### Investigation Workflow
 
-1. Evidence collection
-2. Hypothesis generation
-3. Hypothesis verification
-4. Contradiction detection
-5. Progress evaluation
+```mermaid
+flowchart LR
+    A[Evidence] --> B[Hypothesis]
+    B --> C[Verification]
+    C --> D[Contradiction Analysis]
+    D --> E{Further Progress?}
+    E -->|Yes| A
+    E -->|No| F[Remediation]
+    F --> G[Final Report]
+```
 
-The investigation stops when:
+### Agent System Capabilities
 
-- No unresolved hypotheses remain
-- No new investigation progress is detected
-- The maximum iteration limit is reached
-- A critical agent failure occurs
-- The investigation is no longer active
-
-This prevents uncontrolled investigation loops.
+- Iterative investigation.
+- Configurable iteration limits.
+- Execution history.
+- Agent-level performance statistics.
+- Retry and recovery handling.
+- Investigation stop conditions.
+- Evidence reference validation.
+- Optional LLM integration.
+- Deterministic fallback.
+- Explicit partial investigation outcomes.
 
 ---
 
-## Machine Learning Anomaly Detection
+## Machine Learning Methodology
 
-RootTrace AI includes a trace-level novelty detection pipeline.
+### Feature Engineering
 
-### Evaluated Algorithms
-
-- Isolation Forest
-- Local Outlier Factor
-- One-Class SVM
-
-### Extracted Features
+The anomaly detection engine extracts 12 trace-level features.
 
 | Feature | Description |
 |---|---|
-| duration_ms | Total trace execution duration |
+| duration_ms | Total trace duration |
 | log_count | Number of log events |
 | service_count | Number of participating services |
-| info_count | Informational log count |
-| warning_count | Warning log count |
-| error_count | Error log count |
-| error_ratio | Proportion of error logs |
-| warning_ratio | Proportion of warning logs |
-| service_transition_count | Number of service transitions |
-| max_event_gap_ms | Maximum interval between log events |
-| avg_event_gap_ms | Average interval between log events |
-| unique_message_ratio | Proportion of unique log messages |
+| info_count | Information event count |
+| warning_count | Warning event count |
+| error_count | Error event count |
+| error_ratio | Proportion of error events |
+| warning_ratio | Proportion of warning events |
+| service_transition_count | Observed service transitions |
+| max_event_gap_ms | Maximum interval between events |
+| avg_event_gap_ms | Average interval between events |
+| unique_message_ratio | Proportion of unique messages |
 
-### Supported Synthetic Anomaly Patterns
+### Experimental Design
 
-- Silent latency
-- Excessive retries
-- Error bursts
-- Warning spikes
-- Service explosion
-- Abnormal event gaps
-- Abnormally short traces
-
-### Experimental Dataset
-
-| Dataset | Number of Traces |
+| Dataset | Samples |
 |---|---:|
-| Normal Training Dataset | 2,000 |
-| Validation Dataset | 300 |
-| Testing Dataset | 500 |
-| Total | 2,800 |
+| Training | 2,000 |
+| Validation | 300 |
+| Testing | 500 |
 
-The experimental pipeline compares candidate algorithms and feature
-sets using validation metrics before evaluating the selected model
-on the held-out testing dataset.
+The training dataset contains normal synthetic request behavior.
 
-The datasets are synthetically generated. Performance on these
-datasets does not establish real-world production accuracy.
+The validation and testing datasets contain both normal and anomalous synthetic traces.
 
----
+The experimental framework evaluates 14 model configurations across different algorithms and feature sets.
 
-## Hybrid Root Cause Analysis
+### Model Selection
 
-The root cause ranking engine combines multiple evidence signals:
+Models are evaluated using metrics including:
 
-- Earliest abnormal service activity
-- First observed error
-- Direct failure indicators
-- Performance degradation indicators
-- Error and warning frequency
-- Cross-service error references
-- Observed dependency relationships
-- Potential downstream failure propagation
+- Precision.
+- Recall.
+- F1-score.
+- ROC-AUC.
+- False positive rate.
 
-Generic downstream HTTP errors receive a ranking penalty to reduce
-the likelihood of treating symptoms as original failure sources.
+Model selection prioritizes validation F1-score, followed by ROC-AUC and false positive rate.
 
-Ranking scores represent heuristic evidence strength and are not
-calibrated probabilities.
+The held-out test dataset is used to evaluate the selected configuration.
 
----
+### Model Limitations
 
-## Example Investigation
+The current model is trained and evaluated using synthetic datasets.
 
-Consider the following distributed application failure:
-
-```text
-API Gateway
-    |
-    v
-Order Service
-    |
-    v
-Database Service
-    |
-    X Database Connection Failure
-    |
-    v
-Order Processing Failure
-    |
-    v
-API Gateway HTTP 503
-```
-
-RootTrace AI can identify:
-
-- Database Service as a leading root cause candidate.
-- Order Service failure as a potential downstream consequence.
-- API Gateway HTTP 503 as an observed failure symptom.
-
-Possible hypotheses include:
-
-- Database connectivity failure
-- Database connection pool exhaustion
-- Database service unavailability
-
-The system evaluates available evidence and identifies additional
-information required to distinguish these explanations.
-
-A database failure candidate does not automatically prove
-connection pool exhaustion or another specific underlying mechanism.
-
----
-
-## Agent Reliability and Failure Recovery
-
-The agent execution framework supports:
-
-- Controlled retry policies
-- Exponential backoff
-- Transient failure classification
-- Permanent failure handling
-- Critical and non-critical agent distinction
-- Agent execution history
-- In-memory state rollback for failed agent processing
-- Partial investigation results
-- Recovery statistics
-
-Critical agent failures can terminate the investigation.
-
-Non-critical agent failures can allow the investigation to continue
-with a partial result.
-
----
-
-## Evidence Grounding and Reliability
-
-RootTrace AI maintains structured references between:
-
-- Evidence
-- Hypotheses
-- Contradictions
-- Recommendations
-
-The reliability evaluation module checks:
-
-- Invalid evidence references
-- Unsupported hypothesis references
-- Conflicting evidence references
-- Recommendation approval requirements
-- Investigation execution statistics
-
-These checks establish structural consistency.
-
-They do not guarantee semantic correctness, complete hallucination
-prevention, or production remediation safety.
+Performance on real-world production workloads has not been established. Production adoption requires representative data, threshold calibration, drift monitoring, and additional validation.
 
 ---
 
 ## Technology Stack
 
-| Category | Technology |
+### Backend
+
+| Technology | Purpose |
 |---|---|
-| Programming Language | Python |
-| Backend Framework | FastAPI |
-| API Server | Uvicorn |
-| Data Validation | Pydantic |
-| Machine Learning | Scikit-learn |
-| Data Processing | NumPy, Pandas |
-| Model Persistence | Joblib |
-| AI Architecture | Custom Multi-Agent Framework |
-| Optional LLM Integration | OpenAI API |
-| Configuration | Python-dotenv |
-| Automated Testing | Pytest |
-| API Testing | HTTPX |
-| Version Control | Git |
-| Repository Hosting | GitHub |
-| API Documentation | Swagger UI |
+| Python | Core investigation logic |
+| FastAPI | REST API |
+| Pydantic | Data validation |
+| Uvicorn | ASGI server |
+| NumPy | Numerical computation |
+| Pandas | Data processing |
+| Scikit-learn | Machine learning |
+| Joblib | Model persistence |
+| Pytest | Automated testing |
+
+### Frontend
+
+| Technology | Purpose |
+|---|---|
+| React | User interface |
+| TypeScript | Type-safe development |
+| Vite | Development and production bundling |
+| Tailwind CSS | Styling |
+| shadcn/ui | UI components |
+| React Router | Application routing |
+| Zustand | State management |
+| TanStack Query | Server-state management |
+| React Flow | Graph visualization |
+| Dagre | Graph layout |
+| Lucide React | Icons |
+| Vitest | Automated testing |
+| ESLint | Code quality validation |
+
+---
+
+## Application Workspaces
+
+| Workspace | Function |
+|---|---|
+| Overview | System and investigation overview |
+| Investigation | Incident investigation execution |
+| Log Explorer | Log inspection and filtering |
+| Trace Explorer | Distributed request analysis |
+| Service Graph | Service interaction visualization |
+| Root Cause Analysis | Evidence-based candidate ranking |
+| ML Anomalies | Machine learning predictions |
+| AI Agents | Multi-agent execution analysis |
+| Evidence Explorer | Investigation evidence repository |
+| Hypotheses | Alternative explanation verification |
+| Remediation | Prioritized recommendations |
+| Reports | Consolidated investigation documentation |
+| Settings | Application configuration interface |
+
+---
+
+## Supported Incident Scenarios
+
+| Scenario | Description |
+|---|---|
+| database_failure | Database connectivity failure |
+| payment_failure | Payment processing failure |
+| api_timeout | Service timeout and latency |
+| authentication_failure | Authentication-related warnings |
+| successful_request | Normal distributed request |
+
+Simulated incidents can be combined with configurable background log events.
+
+---
+
+## API Reference
+
+### System and Simulation
+
+| Method | Endpoint |
+|---|---|
+| GET | `/` |
+| GET | `/scenarios` |
+| GET | `/simulate/{scenario_name}` |
+| GET | `/dataset/{scenario_name}` |
+| GET | `/analyze/{scenario_name}` |
+
+### Investigation
+
+| Method | Endpoint |
+|---|---|
+| GET | `/investigate/{scenario_name}` |
+| POST | `/investigate/logs` |
+| POST | `/investigate/file` |
+
+### Machine Learning
+
+| Method | Endpoint |
+|---|---|
+| GET | `/ml/model` |
+| POST | `/ml/analyze` |
+
+### Multi-Agent Investigation
+
+| Method | Endpoint |
+|---|---|
+| GET | `/agents/status` |
+| GET | `/agents/investigate/{scenario_name}` |
+| POST | `/agents/investigate/logs` |
+| POST | `/agents/investigate/file` |
+
+Interactive API documentation is available at:
+
+`http://127.0.0.1:8000/docs`
+
+---
+
+## Example Investigation
+
+Run a simulated database failure investigation:
+
+```bash
+curl "http://127.0.0.1:8000/agents/investigate/database_failure?noise_count=0&max_iterations=3"
+```
+
+A representative investigation produced:
+
+| Metric | Result |
+|---|---|
+| Input Logs | 5 |
+| Correlated Traces | 1 |
+| Participating Services | 3 |
+| Collected Evidence | 5 |
+| Generated Hypotheses | 5 |
+| Supported Hypotheses | 2 |
+| Unresolved Hypotheses | 3 |
+| Agent Executions | 10 |
+| Successful Agent Executions | 10 |
+| Recommended Actions | 13 |
+| Investigation Iterations | 2 |
+| Stop Reason | No New Progress |
+| Investigation Status | Partial |
+
+The investigation identifies a database-related root cause candidate while retaining uncertainty about the exact underlying failure mechanism.
+
+---
+
+## Example External Log Format
+
+```json
+[
+  {
+    "timestamp": "2026-12-11T10:00:00Z",
+    "trace_id": "trace-001",
+    "service": "api-gateway",
+    "level": "INFO",
+    "message": "Incoming order request"
+  },
+  {
+    "timestamp": "2026-12-11T10:00:01Z",
+    "trace_id": "trace-001",
+    "service": "database-service",
+    "level": "ERROR",
+    "message": "Database connection refused"
+  }
+]
+```
 
 ---
 
@@ -393,99 +473,128 @@ prevention, or production remediation safety.
 
 ```text
 roottrace-ai/
-|
-|-- agents/
-|   |-- __init__.py
-|   |-- agent_api.py
-|   |-- agent_evaluator.py
-|   |-- agent_protocol.py
-|   |-- agent_schema.py
-|   |-- base_agent.py
-|   |-- contradiction_agent.py
-|   |-- demo_evidence_agent.py
-|   |-- demo_integrated_investigation.py
-|   |-- demo_orchestrator.py
-|   |-- evidence_agent.py
-|   |-- evidence_registry.py
-|   |-- execution_history.py
-|   |-- failure_handler.py
-|   |-- hypothesis_agent.py
-|   |-- integrated_investigator.py
-|   |-- investigation_state.py
-|   |-- iteration_controller.py
-|   |-- iterative_investigator.py
-|   |-- llm_provider.py
-|   |-- orchestrator.py
-|   |-- remediation_agent.py
-|   |-- report_agent.py
-|   |-- verification_agent.py
-|
-|-- ingestion/
-|-- investigation/
-|-- simulator/
-|-- ml/
-|-- datasets/
-|-- models/
-|-- samples/
-|-- tests/
-|
-|-- main.py
-|-- requirements.txt
-|-- .env.example
-|-- .gitignore
-|-- README.md
+├── agents/
+├── investigation/
+├── datasets/
+├── models/
+├── tests/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── features/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   ├── stores/
+│   │   ├── styles/
+│   │   ├── types/
+│   │   └── utils/
+│   ├── tests/
+│   └── package.json
+├── main.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## Installation and Setup
+## Local Installation
 
-### 1. Clone the Repository
+### Prerequisites
+
+- Python 3.11
+- Node.js compatible with the project's Vite version
+- npm
+- Git
+
+### Clone the Repository
 
 ```bash
 git clone https://github.com/Dharshinivadivelan/roottrace-ai.git
 cd roottrace-ai
 ```
 
-### 2. Create a Virtual Environment
+### Backend Setup
+
+Create a Python virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Windows PowerShell:
+Activate the environment on Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Linux or macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install Dependencies
+Install dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 4. Configure Environment Variables
-
-Windows PowerShell:
+Create the environment configuration:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Linux or macOS:
+Start the backend:
 
 ```bash
-cp .env.example .env
+python -m uvicorn main:app --reload
 ```
 
-Default configuration:
+Backend address:
+
+`http://127.0.0.1:8000`
+
+### Frontend Setup
+
+Open a separate terminal:
+
+```bash
+cd frontend
+npm ci
+```
+
+Create the frontend environment configuration:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the backend API address using the provided environment template.
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Frontend address:
+
+`http://localhost:5173`
+
+### Machine Learning Artifacts
+
+The trained model artifacts and generated datasets are not committed to the repository.
+
+The repository's model training workflow must be executed to regenerate the required artifacts.
+
+Without a trained model, anomaly detection may report that the model is unavailable.
+
+---
+
+## Environment Configuration
+
+The backend supports optional LLM integration.
+
+Example configuration:
 
 ```env
 LLM_PROVIDER=disabled
@@ -496,287 +605,140 @@ LLM_MAX_RETRIES=1
 LLM_MAX_OUTPUT_TOKENS=2000
 ```
 
-The investigation system supports deterministic operation without
-requiring a paid LLM API.
+The default deterministic investigation workflow does not require an external LLM API key.
 
-To enable optional OpenAI integration, configure a valid API key,
-supported model, and the appropriate provider setting.
-
-Never commit private API credentials to the repository.
-
-### 5. Machine Learning Artifacts
-
-Generated datasets and trained model artifacts are excluded from
-version control.
-
-The machine learning artifacts must be regenerated using the
-project's dataset generation and model training pipeline.
-
-When a trained model is unavailable, the investigation engine
-reports the ML analysis limitation rather than silently treating
-the system as normal.
-
-### 6. Start the Backend
-
-```bash
-python -m uvicorn main:app --reload
-```
-
-Local API:
-
-```text
-http://127.0.0.1:8000
-```
-
-Interactive API documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
----
-
-## API Endpoints
-
-### Core Investigation APIs
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | / | Application information |
-| GET | /scenarios | Available incident scenarios |
-| GET | /simulate/{scenario_name} | Generate incident logs |
-| GET | /dataset/{scenario_name} | Generate mixed log dataset |
-| GET | /analyze/{scenario_name} | Analyze incident traces |
-| GET | /investigate/{scenario_name} | Perform core investigation |
-| POST | /investigate/logs | Investigate external logs |
-| POST | /investigate/file | Investigate uploaded JSON file |
-
-### Machine Learning APIs
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /ml/model | Machine learning model information |
-| POST | /ml/analyze | Analyze logs for anomalies |
-
-### Multi-Agent Investigation APIs
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /agents/status | Agent system configuration and capabilities |
-| GET | /agents/investigate/{scenario_name} | Investigate simulated incident |
-| POST | /agents/investigate/logs | Investigate external application logs |
-| POST | /agents/investigate/file | Investigate uploaded JSON logs |
-
----
-
-## Available Incident Scenarios
-
-| Scenario | Description |
-|---|---|
-| database_failure | Database connection failure |
-| payment_failure | Payment processing failure |
-| api_timeout | API request timeout |
-| authentication_failure | Authentication-related failure |
-| successful_request | Healthy request execution |
-
----
-
-## Example API Usage
-
-### Simulated Incident Investigation
-
-```http
-GET /agents/investigate/database_failure?noise_count=20&max_iterations=3
-```
-
-### External Log Investigation
-
-```http
-POST /agents/investigate/logs
-Content-Type: application/json
-```
-
-```json
-{
-  "max_iterations": 3,
-  "logs": [
-    {
-      "timestamp": "2026-01-01T10:00:00Z",
-      "service": "api-gateway",
-      "level": "INFO",
-      "message": "Incoming order request",
-      "trace_id": "trace-001"
-    },
-    {
-      "timestamp": "2026-01-01T10:00:01Z",
-      "service": "database-service",
-      "level": "ERROR",
-      "message": "Database connection failed",
-      "trace_id": "trace-001"
-    },
-    {
-      "timestamp": "2026-01-01T10:00:02Z",
-      "service": "order-service",
-      "level": "ERROR",
-      "message": "Order processing failed",
-      "trace_id": "trace-001"
-    },
-    {
-      "timestamp": "2026-01-01T10:00:03Z",
-      "service": "api-gateway",
-      "level": "ERROR",
-      "message": "HTTP 503 Service Unavailable",
-      "trace_id": "trace-001"
-    }
-  ]
-}
-```
-
----
-
-## Investigation Output
-
-The integrated investigation response contains:
-
-- Investigation identifier
-- Investigation status
-- Original incident analysis
-- Root cause candidates
-- Registered evidence
-- Generated hypotheses
-- Detected contradictions
-- Remediation recommendations
-- Iteration history
-- Agent execution history
-- Recovery statistics
-- Reliability evaluation
-- Missing information
-- Final investigation report
-
-### Investigation Statuses
-
-| Status | Meaning |
-|---|---|
-| PENDING | Investigation has not started |
-| RUNNING | Investigation is in progress |
-| COMPLETED | Investigation completed without identified unresolved conditions |
-| PARTIAL | Investigation produced results with unresolved conditions or limitations |
-| FAILED | Investigation could not complete successfully |
+Never commit real API keys or private environment configuration files.
 
 ---
 
 ## Automated Testing
 
-The project includes automated tests covering:
-
-- Incident simulation
-- Log generation
-- Trace correlation
-- Dependency graph construction
-- Failure propagation
-- Root cause ranking
-- Log ingestion and normalization
-- File parsing
-- Machine learning components
-- Agent communication
-- Investigation state management
-- Evidence registration
-- Hypothesis generation and verification
-- Contradiction detection
-- Iterative investigation
-- Remediation recommendations
-- Report generation
-- Agent failure recovery
-- Integrated investigation
-- API validation
-- End-to-end investigation workflows
-
-Run the complete test suite:
+### Backend
 
 ```bash
-python -m pytest tests/ -q
+python -m pytest -q
 ```
 
-Generate a coverage report with pytest-cov installed:
+Latest verified result:
+
+```text
+1203 passed in 20.73s
+```
+
+### Frontend
 
 ```bash
-python -m pytest tests/ --cov=agents --cov=ingestion --cov=investigation --cov=ml --cov=simulator --cov=main --cov-branch --cov-report=term-missing --cov-report=html
+cd frontend
+npx vitest run
 ```
+
+Latest verified result:
+
+```text
+Test Files  12 passed (12)
+Tests       312 passed (312)
+Duration    3.12s
+```
+
+### TypeScript Validation
+
+```bash
+npx tsc -b --pretty false
+```
+
+### Code Quality
+
+```bash
+npm run lint
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+### Production Preview
+
+```bash
+npm run preview
+```
+
+The latest recorded automated regression runs passed a combined total of 1,515 tests.
+
+Passing automated tests does not guarantee complete functional coverage or production reliability.
 
 ---
 
-## What Makes RootTrace AI Different?
+## Performance Optimization
 
-RootTrace AI is designed as an investigation-oriented platform
-rather than only a log monitoring or conversational AI application.
+The frontend implements route-based lazy loading and JavaScript code splitting.
 
-| Basic Log Analysis Approach | RootTrace AI Approach |
-|---|---|
-| Individual error messages | Correlated request execution traces |
-| Static error detection | ML-based behavioral anomaly detection |
-| Isolated service failures | Potential cascading failure analysis |
-| Single suspected explanation | Multiple investigation hypotheses |
-| Unstructured AI explanations | Structured evidence references |
-| One-pass analysis | Bounded iterative investigation |
-| Generic recommendations | Hypothesis-linked advisory actions |
-| Limited investigation history | Agent execution and recovery records |
+| Metric | Before | After |
+|---|---:|---:|
+| Main JavaScript Bundle | 1,018.73 kB | 378.50 kB |
+| Largest JavaScript Chunk | 1,018.73 kB | 378.50 kB |
+| Chunks Above 500 kB | Present | None |
 
-The project combines these capabilities into a unified,
-inspectable investigation workflow.
+**Main JavaScript bundle reduction: 62.85%.**
 
-This comparison describes the project's design objectives relative
-to basic log analysis approaches. It does not establish superiority
-over existing enterprise observability platforms.
+This measurement represents the generated main JavaScript bundle size, not total application size or measured browser loading time.
+
+---
+
+## Responsible AI and Safety
+
+RootTrace AI is designed as an investigation assistance platform.
+
+- Root cause rankings are not definitive diagnoses.
+- Anomaly scores are not calibrated probabilities.
+- Observed service relationships do not establish causality.
+- Hypotheses may remain unresolved.
+- Evidence reference validation does not guarantee factual correctness.
+- Remediation recommendations require human review.
+- Automatic infrastructure modification is disabled.
+- Sensitive operational logs should not be submitted without appropriate authorization and redaction.
 
 ---
 
 ## Current Limitations
 
-- Machine learning experiments primarily use synthetic datasets.
-- Log-based dependency graphs represent observed interactions,
-  not independently verified causal relationships.
-- Root cause ranking scores are heuristic rather than probabilities.
-- Some underlying failure mechanisms require additional telemetry.
-- Structural evidence checks do not guarantee semantic correctness.
-- Optional LLM output may contain inaccurate explanations.
-- External logs require appropriate privacy and security controls.
-- Live infrastructure monitoring is not currently implemented.
-- Automated corrective actions are intentionally disabled.
-- Production authentication and rate limiting require further work.
-
----
-
-## Development Roadmap
-
-| Phase | Module | Status |
-|---|---|---|
-| 1 | Project Setup | Implemented |
-| 2 | Incident Simulation | Implemented |
-| 3 | Trace Correlation | Implemented |
-| 4 | Dependency Graph and Failure Propagation | Implemented |
-| 5 | Hybrid Root Cause Analysis | Implemented |
-| 6 | External Log Ingestion | Implemented |
-| 7 | File-Based Log Upload | Implemented |
-| 8 | Machine Learning Anomaly Detection | Implemented |
-| 9 | Multi-Agent AI Investigation | Implemented |
-| 10 | Interactive Frontend Dashboard | Planned |
-| 11 | Live Deployment | Planned |
+- Machine learning evaluation uses synthetic datasets.
+- Real-world production validation remains necessary.
+- Investigation accuracy depends on available log quality.
+- Missing telemetry may prevent root cause confirmation.
+- Service interaction graphs represent observed trace relationships.
+- Persistent investigation storage is not part of the current workflow.
+- Production authentication and rate limiting require further implementation.
+- Sensitive log redaction requires additional implementation.
+- Some frontend build warnings remain under review.
 
 ---
 
 ## Future Enhancements
 
-- Interactive incident investigation dashboard
-- Service dependency graph visualization
-- Trace timeline visualization
-- Anomaly detection analytics
-- Agent execution visualization
-- Investigation report export
-- Persistent investigation history
-- OpenTelemetry integration
-- Real-world incident dataset evaluation
-- Live cloud deployment
-- Production security controls
+- Real-world observability platform integration.
+- OpenTelemetry integration.
+- Streaming log ingestion.
+- Persistent incident investigation history.
+- Authentication and role-based access control.
+- API rate limiting.
+- Sensitive data redaction.
+- Production model calibration.
+- Model drift monitoring.
+- Historical incident similarity analysis.
+- Continuous incident evaluation.
+- Additional end-to-end automated tests.
+
+---
+
+## Project Status
+
+Core backend, machine learning, multi-agent investigation, and frontend dashboard implementations are available.
+
+Local automated regression testing has been completed successfully.
+
+Production security review, deployment configuration, and live environment verification remain in progress.
 
 ---
 
@@ -786,20 +748,10 @@ over existing enterprise observability platforms.
 
 Artificial Intelligence and Data Science
 
-RootTrace AI is developed as an AI-driven software engineering
-and incident investigation project.
+Final Year Engineering Project
 
 ---
 
-## Project Status
+## Project Vision
 
-Active Development
-
-Backend investigation capabilities and the multi-agent
-architecture have been implemented.
-
-Frontend development and deployment are upcoming.
-
----
-
-**RootTrace AI — From Error Logs to Evidence-Grounded Incident Investigation.**
+RootTrace AI aims to reduce manual incident investigation effort by combining distributed system observability, machine learning, evidence-driven reasoning, and human-supervised remediation within a unified investigation platform.

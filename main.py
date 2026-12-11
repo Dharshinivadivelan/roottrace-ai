@@ -7,7 +7,8 @@ from fastapi import (
     UploadFile,
     File,
 )
-
+import os
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
 # Simulator modules
@@ -71,6 +72,24 @@ class AnomalyDetectionRequest(BaseModel):
 # Initialize FastAPI application
 
 app = FastAPI(title="RootTrace AI")
+# Frontend CORS configuration
+
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Accept"],
+)
 
 app.include_router(agent_router)
 # Home endpoint

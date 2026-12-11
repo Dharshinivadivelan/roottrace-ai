@@ -1,0 +1,90 @@
+:root {
+  color-scheme: dark;
+
+  --rt-background: #090e1a;
+  --rt-sidebar: #0d1424;
+  --rt-surface: #111827;
+  --rt-surface-hover: #1a2436;
+  --rt-surface-elevated: #1e293b;
+
+  --rt-border: #253247;
+  --rt-border-hover: #475569;
+
+  --rt-primary: #6366f1;
+  --rt-primary-hover: #4f46e5;
+  --rt-primary-muted: #1e1b4b;
+
+  --rt-ai: #a78bfa;
+  --rt-ai-muted: #2e1065;
+
+  --rt-success: #22c55e;
+  --rt-warning: #f59e0b;
+  --rt-danger: #ef4444;
+  --rt-info: #38bdf8;
+  --rt-neutral: #94a3b8;
+
+  --rt-text-primary: #f8fafc;
+  --rt-text-secondary: #94a3b8;
+  --rt-text-muted: #64748b;
+
+  --rt-sidebar-width: 260px;
+  --rt-sidebar-collapsed-width: 72px;
+  --rt-header-height: 64px;
+
+  --rt-radius-sm: 6px;
+  --rt-radius-md: 10px;
+  --rt-radius-lg: 14px;
+
+  --rt-font-sans: "Inter", system-ui, sans-serif;
+  --rt-font-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+.dark {
+  --background: var(--rt-background);
+  --foreground: var(--rt-text-primary);
+
+  --card: var(--rt-surface);
+  --card-foreground: var(--rt-text-primary);
+
+  --popover: var(--rt-surface-elevated);
+  --popover-foreground: var(--rt-text-primary);
+
+  --primary: var(--rt-primary);
+  --primary-foreground: #ffffff;
+
+  --secondary: var(--rt-surface-elevated);
+  --secondary-foreground: var(--rt-text-primary);
+
+  --muted: var(--rt-surface-hover);
+  --muted-foreground: var(--rt-text-secondary);
+
+  --accent: var(--rt-surface-hover);
+  --accent-foreground: var(--rt-text-primary);
+
+  --destructive: var(--rt-danger);
+
+  --border: var(--rt-border);
+  --input: var(--rt-border);
+  --ring: var(--rt-primary);
+
+  --radius: var(--rt-radius-md);
+}
+
+@theme inline {
+  --color-rt-background: var(--rt-background);
+  --color-rt-sidebar: var(--rt-sidebar);
+  --color-rt-surface: var(--rt-surface);
+  --color-rt-surface-hover: var(--rt-surface-hover);
+  --color-rt-border: var(--rt-border);
+
+  --color-rt-primary: var(--rt-primary);
+  --color-rt-ai: var(--rt-ai);
+
+  --color-rt-success: var(--rt-success);
+  --color-rt-warning: var(--rt-warning);
+  --color-rt-danger: var(--rt-danger);
+  --color-rt-info: var(--rt-info);
+
+  --color-rt-text: var(--rt-text-primary);
+  --color-rt-muted: var(--rt-text-secondary);
+}

@@ -134,6 +134,7 @@ class IntegratedInvestigationEngine:
         investigation_result = investigate_incident(
             logs
         )
+        investigation_result["logs"] = logs
 
         # Execute multi-agent investigation
 

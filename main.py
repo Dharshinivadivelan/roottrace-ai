@@ -1,5 +1,6 @@
 from typing import Any
-from agents.agent_api import router as agent_router
+import os
+
 from fastapi import (
     FastAPI,
     HTTPException,
@@ -7,9 +8,15 @@ from fastapi import (
     UploadFile,
     File,
 )
-import os
+
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
+
+# Agent modules
+from agents.agent_api import router as agent_router
+
+# Security middleware
+from security.api_security import APISecurityMiddleware
 
 # Simulator modules
 from simulator.scenario_registry import (
@@ -71,7 +78,23 @@ class AnomalyDetectionRequest(BaseModel):
 
 # Initialize FastAPI application
 
-app = FastAPI(title="RootTrace AI")
+app = FastAPI(
+    title="RootTrace AI",
+    description=(
+        "Intelligent incident investigation, "
+        "root cause analysis and multi-agent reasoning platform."
+    ),
+    version="0.1.0",
+)
+
+
+# API security middleware
+
+app.add_middleware(
+    APISecurityMiddleware,
+)
+
+
 # Frontend CORS configuration
 
 allowed_origins = [
@@ -83,15 +106,25 @@ allowed_origins = [
     if origin.strip()
 ]
 
+
+# CORS must wrap the security middleware so that
+# security rejection responses also receive CORS headers.
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type", "Accept"],
+    expose_headers=["Retry-After"],
 )
 
+
+# Register multi-agent investigation endpoints
+
 app.include_router(agent_router)
+
+
 # Home endpoint
 
 @app.get("/")
@@ -141,7 +174,11 @@ def list_scenarios():
 @app.get("/dataset/{scenario_name}")
 def get_mixed_dataset(
     scenario_name: str,
-    noise_count: int = Query(default=20, ge=0, le=1000),
+    noise_count: int = Query(
+        default=20,
+        ge=0,
+        le=1000,
+    ),
 ):
 
     if scenario_name not in SCENARIO_REGISTRY:
@@ -170,7 +207,11 @@ def get_mixed_dataset(
 @app.get("/analyze/{scenario_name}")
 def analyze_incident(
     scenario_name: str,
-    noise_count: int = Query(default=20, ge=0, le=1000),
+    noise_count: int = Query(
+        default=20,
+        ge=0,
+        le=1000,
+    ),
 ):
 
     if scenario_name not in SCENARIO_REGISTRY:
@@ -198,7 +239,11 @@ def analyze_incident(
 @app.get("/investigate/{scenario_name}")
 def run_investigation(
     scenario_name: str,
-    noise_count: int = Query(default=20, ge=0, le=1000),
+    noise_count: int = Query(
+        default=20,
+        ge=0,
+        le=1000,
+    ),
 ):
 
     if scenario_name not in SCENARIO_REGISTRY:
@@ -291,7 +336,8 @@ def investigate_uploaded_file(
 
         raise HTTPException(
             status_code=status_codes.get(
-                error.error_code, 400
+                error.error_code,
+                400,
             ),
             detail={
                 "error_code": error.error_code,

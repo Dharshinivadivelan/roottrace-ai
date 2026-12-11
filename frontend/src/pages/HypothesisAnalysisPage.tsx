@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 
 import {
@@ -414,7 +414,10 @@ function HypothesisCollection({
                   status={item.status}
                 />
 
-                <ArrowRight className="h-4 w-4 text-slate-500" />
+                <span className="inline-flex items-center gap-1.5 text-xs text-indigo-400">
+                  Inspect
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </div>
 
               <h3 className="mt-4 break-words text-sm font-semibold leading-relaxed text-slate-200">
@@ -1147,6 +1150,7 @@ function HypothesisDashboard({
     useState<string | null>(null)
 
   const [page, setPage] = useState(1)
+  const inspectorRef = useRef<HTMLDivElement>(null)
 
   const analysis = useMemo(
     () => extractHypothesisAnalysis(investigation),
@@ -1192,6 +1196,18 @@ function HypothesisDashboard({
     setFilters(nextFilters)
     setPage(1)
     setSelectedId(null)
+  }
+
+  function inspectHypothesis(id: string) {
+    setSelectedId(id)
+    window.requestAnimationFrame(() => {
+      inspectorRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      })
+    })
   }
 
   function updatePage(nextPage: number) {
@@ -1391,22 +1407,24 @@ function HypothesisDashboard({
                   selectedHypothesis?.hypothesisId ??
                   null
                 }
-                onSelect={setSelectedId}
+                onSelect={inspectHypothesis}
                 page={page}
                 onPageChange={updatePage}
               />
             </SectionCard>
 
-            <SectionCard
-              title="Hypothesis Inspector"
-              description="Inspect reasoning, evidence and verification results."
-              icon={Search}
-            >
-              <HypothesisInspector
-                hypothesis={selectedHypothesis}
-                analysis={analysis}
-              />
-            </SectionCard>
+            <div ref={inspectorRef} className="min-w-0 scroll-mt-6">
+              <SectionCard
+                title="Hypothesis Inspector"
+                description="Inspect reasoning, evidence and verification results."
+                icon={Search}
+              >
+                <HypothesisInspector
+                  hypothesis={selectedHypothesis}
+                  analysis={analysis}
+                />
+              </SectionCard>
+            </div>
           </div>
         </>
       )}

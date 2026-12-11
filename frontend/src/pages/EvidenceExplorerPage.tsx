@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 
 import {
@@ -569,7 +569,10 @@ function EvidenceCollection({
                   type={item.evidenceType}
                 />
 
-                <ArrowRight className="h-4 w-4 text-slate-500" />
+                <span className="inline-flex items-center gap-1 text-xs text-indigo-400">
+                  Inspect
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </div>
 
               <p className="mt-4 break-words text-sm font-medium leading-relaxed text-slate-200">
@@ -981,6 +984,18 @@ function EvidenceDashboard({
     useState<string | null>(null)
 
   const [page, setPage] = useState(1)
+  const inspectorRef = useRef<HTMLDivElement>(null)
+
+  function inspectEvidence(item: EvidenceItem) {
+    setSelectedId(item.evidenceId)
+    inspectorRef.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "start",
+      inline: "nearest",
+    })
+  }
 
   const evidence = useMemo(
     () => extractEvidence(investigation),
@@ -1203,16 +1218,13 @@ function EvidenceDashboard({
                 selectedEvidence={
                   selectedEvidence
                 }
-                onSelect={(item) =>
-                  setSelectedId(
-                    item.evidenceId,
-                  )
-                }
+                onSelect={inspectEvidence}
                 page={page}
                 onPageChange={setPage}
               />
             </SectionCard>
 
+            <div ref={inspectorRef} className="min-w-0 scroll-mt-6">
             <SectionCard
               title="Evidence Inspector"
               description="Inspect evidence metadata, structured details and linked hypotheses."
@@ -1223,6 +1235,7 @@ function EvidenceDashboard({
                 hypotheses={hypotheses}
               />
             </SectionCard>
+            </div>
           </div>
         </>
       )}

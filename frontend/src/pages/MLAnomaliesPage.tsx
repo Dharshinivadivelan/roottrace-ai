@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 
 import {
@@ -85,7 +85,7 @@ export default function MLAnomaliesPage() {
 
         <EmptyState
           title="ML Analysis Unavailable"
-          description="The current investigation does not contain machine learning analysis data."
+          description="The current investigation does not contain machine learning analysis data."    
           icon={AlertTriangle}
           action={
             <Link
@@ -116,6 +116,8 @@ function MLDashboard({
 }) {
   const [selectedTraceId, setSelectedTraceId] =
     useState<string | null>(null)
+
+  const scoreAnalysisRef = useRef<HTMLDivElement>(null)
 
   const highestAnomaly = useMemo(
     () =>
@@ -228,11 +230,15 @@ function MLDashboard({
 
           <button
             type="button"
-            onClick={() =>
-              setSelectedTraceId(
-                highestAnomaly.traceId,
-              )
-            }
+            onClick={() => {
+              setSelectedTraceId(highestAnomaly.traceId)
+              scoreAnalysisRef.current?.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "auto"
+                  : "smooth",
+                block: "start",
+              })
+            }}
             className="mt-4 inline-flex items-center gap-2 rounded-lg bg-rose-500/10 px-4 py-2 text-sm font-medium text-rose-400 transition-colors hover:bg-rose-500/20"
           >
             Inspect Highest Anomaly
@@ -266,17 +272,19 @@ function MLDashboard({
               />
             </SectionCard>
 
-            <SectionCard
-              title="Anomaly Score Analysis"
-              description="Compare the selected trace score against its detection threshold."
-              icon={Gauge}
-            >
-              <AnomalyScoreChart
-                prediction={
-                  selectedPrediction
-                }
-              />
-            </SectionCard>
+            <div ref={scoreAnalysisRef} className="min-w-0 scroll-mt-6">
+              <SectionCard
+                title="Anomaly Score Analysis"
+                description="Compare the selected trace score against its detection threshold."
+                icon={Gauge}
+              >
+                <AnomalyScoreChart
+                  prediction={
+                    selectedPrediction
+                  }
+                />
+              </SectionCard>
+            </div>
           </div>
 
           {/* Selected trace information */}
@@ -315,7 +323,7 @@ function MLDashboard({
           <div className="grid items-start gap-6 2xl:grid-cols-2">
             <SectionCard
               title="Behavioural Feature Analysis"
-              description="Inspect the numerical characteristics reported for the selected trace."
+              description="Inspect the numerical characteristics reported for the selected trace."    
               icon={BarChart3}
             >
               <PredictionFeatureAnalysis
@@ -327,7 +335,7 @@ function MLDashboard({
 
             <SectionCard
               title="Explainable ML Insights"
-              description="Review reported behavioural deviations and available anomaly indicators."
+              description="Review reported behavioural deviations and available anomaly indicators."  
               icon={BrainCircuit}
             >
               <MLExplanationPanel
@@ -349,7 +357,7 @@ function MLDashboard({
             description={
               analysis.status ===
               "MODEL_UNAVAILABLE"
-                ? "The trained ML model is unavailable. No trace predictions can be displayed."
+                ? "The trained ML model is unavailable. No trace predictions can be displayed."       
                 : "No valid trace predictions were provided by the current investigation."
             }
             icon={ScanSearch}
@@ -384,7 +392,7 @@ function MLDashboard({
               </p>
             </div>
 
-            <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-indigo-400" />
+            <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-indigo-400" />    
           </Link>
 
           <Link
@@ -406,7 +414,7 @@ function MLDashboard({
               </p>
             </div>
 
-            <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-sky-400" />
+            <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-sky-400" />       
           </Link>
 
           <Link
@@ -428,7 +436,7 @@ function MLDashboard({
               </p>
             </div>
 
-            <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-emerald-400" />
+            <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-emerald-400" />   
           </Link>
         </div>
       </SectionCard>
@@ -448,7 +456,7 @@ function MLDashboard({
               Responsible Interpretation
             </h3>
 
-            <ul className="mt-3 list-disc space-y-2 pl-4 text-xs leading-relaxed text-slate-400">
+            <ul className="mt-3 list-disc space-y-2 pl-4 text-xs leading-relaxed text-slate-400">     
               <li>
                 Anomaly scores are not confidence
                 percentages or failure probabilities.
